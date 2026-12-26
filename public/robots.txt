@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://nikhilvinay007.github.io/nikhilvinay.github.io/sitemap.xml

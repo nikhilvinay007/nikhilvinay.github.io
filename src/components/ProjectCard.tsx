@@ -7,6 +7,9 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
+  const hasGithubLinks =
+    project.githubUrl || (project.additionalGithubUrls?.length ?? 0) > 0;
+
   return (
     <article className="group flex h-full flex-col rounded-2xl border border-white/10 bg-[#101725] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 sm:p-7">
       <div className="mb-5 flex items-center justify-between">
@@ -58,8 +61,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         ))}
       </div>
 
-      {(project.githubUrl || project.liveUrl) && (
-        <div className="mt-auto flex gap-4 border-t border-white/10 pt-5 mt-7">
+      {(hasGithubLinks || project.liveUrl) && (
+        <div className="mt-auto mt-7 flex flex-wrap gap-4 border-t border-white/10 pt-5">
           {project.githubUrl && (
             <a
               href={project.githubUrl}
@@ -67,9 +70,23 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               rel="noopener noreferrer"
               className="text-sm text-slate-300 transition hover:text-cyan-400"
             >
-              GitHub
+              {project.title === "Employee Management System"
+                ? "Frontend Repository"
+                : "GitHub"}
             </a>
           )}
+
+          {project.additionalGithubUrls?.map((repository) => (
+            <a
+              key={repository.url}
+              href={repository.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-slate-300 transition hover:text-cyan-400"
+            >
+              {repository.label}
+            </a>
+          ))}
 
           {project.liveUrl && (
             <a

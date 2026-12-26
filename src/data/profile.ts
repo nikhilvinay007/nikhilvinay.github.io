@@ -37,7 +37,7 @@ export const profile: Profile = {
 
   github: "https://github.com/nikhilvinay",
 
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/nikhilvinay8055",
 
   summary:
     "Full Stack Software Engineer with 4 years of experience building enterprise applications using .NET 8, Angular, SQL Server, Microservices, REST APIs, and CI/CD pipelines. Experienced in production support and AI-powered solutions using RAG, FAISS, FastAPI, semantic search, and LLM integrations.",
