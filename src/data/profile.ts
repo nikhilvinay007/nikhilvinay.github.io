@@ -35,7 +35,7 @@ export const profile: Profile = {
 
   email: "nikhilvinay007nv@gmail.com",
 
-  github: "https://github.com/nikhilvinay",
+  github: "https://github.com/nikhilvinay007",
 
   linkedin: "https://www.linkedin.com/in/nikhilvinay8055",
 
